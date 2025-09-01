@@ -1,46 +1,176 @@
-# Getting Started with Create React App
+# KBC Frontend Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern React-based admin dashboard for managing Kaun Banega Crorepati (KBC) questions. Built with TypeScript, Tailwind CSS, and React Router.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- 🔐 **Authentication System** - Secure login with JWT token management
+- 📊 **Dashboard Overview** - Statistics and quick actions
+- ❓ **Question Management** - CRUD operations for KBC questions
+- 🔍 **Advanced Search & Filtering** - Find questions by text, difficulty, category, and status
+- 📱 **Responsive Design** - Works perfectly on desktop, tablet, and mobile
+- 🎨 **Modern UI** - Beautiful interface with Tailwind CSS
+- ⚡ **Real-time Updates** - Instant feedback and loading states
+- 🔒 **Protected Routes** - Secure access to admin features
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- **React 18** - Modern React with hooks
+- **TypeScript** - Type-safe development
+- **Tailwind CSS** - Utility-first CSS framework
+- **React Router** - Client-side routing
+- **React Hook Form** - Form management with validation
+- **Yup** - Schema validation
+- **Axios** - HTTP client for API calls
+- **Heroicons** - Beautiful SVG icons
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Getting Started
 
-### `npm test`
+### Prerequisites
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- Node.js (v16 or higher)
+- npm or yarn
+- Backend API running (see backend setup)
 
-### `npm run build`
+### Installation
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd kbc-frontend
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+2. Install dependencies:
+```bash
+npm install
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+3. Create environment variables:
+```bash
+# Create .env file
+REACT_APP_API_URL=http://localhost:3000/api
+```
 
-### `npm run eject`
+4. Start the development server:
+```bash
+npm start
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+The application will be available at `http://localhost:3000`
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Building for Production
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+```bash
+npm run build
+```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## Project Structure
 
-## Learn More
+```
+src/
+├── components/          # Reusable UI components
+│   ├── Layout.tsx      # Main layout with sidebar
+│   ├── LoginPage.tsx   # Authentication page
+│   └── QuestionForm.tsx # Question creation/editing form
+├── contexts/           # React contexts
+│   └── AuthContext.tsx # Authentication state management
+├── pages/              # Page components
+│   ├── Dashboard.tsx   # Main dashboard
+│   ├── QuestionsList.tsx # Questions listing with filters
+│   └── QuestionDetail.tsx # Individual question view
+├── services/           # API services
+│   └── api.ts         # HTTP client and API functions
+├── types/              # TypeScript type definitions
+│   └── index.ts       # Shared interfaces and types
+├── App.tsx            # Main application component
+└── index.tsx          # Application entry point
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Features Overview
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Dashboard
+- Overview statistics (total questions, active questions, difficulty distribution)
+- Quick action cards for common tasks
+- Recent questions list
+- Responsive grid layout
+
+### Question Management
+- **List View**: Table with search, filtering, and pagination
+- **Create**: Form with validation for adding new questions
+- **Edit**: Update existing questions
+- **View**: Detailed question display with all information
+- **Delete**: Soft delete with confirmation
+
+### Search & Filtering
+- Text search across question content
+- Filter by difficulty (Easy, Medium, Hard)
+- Filter by category
+- Filter by status (Active/Inactive)
+- Sort by various fields
+- Pagination support
+
+### Authentication
+- Login form with validation
+- JWT token management
+- Protected routes
+- Automatic logout on token expiration
+- Persistent login state
+
+## API Integration
+
+The frontend integrates with the KBC backend API:
+
+- **Questions**: Full CRUD operations
+- **Authentication**: Login/logout (currently mocked)
+- **Error Handling**: Comprehensive error management
+- **Loading States**: User-friendly loading indicators
+
+## Styling
+
+The application uses Tailwind CSS with a custom color scheme:
+
+- **Primary Colors**: Blue shades for main actions
+- **Gold Accents**: KBC-themed gold colors
+- **Status Colors**: Green (success), Yellow (warning), Red (danger)
+- **Responsive Design**: Mobile-first approach
+
+## Development
+
+### Available Scripts
+
+- `npm start` - Start development server
+- `npm run build` - Build for production
+- `npm test` - Run tests
+- `npm run eject` - Eject from Create React App
+
+### Code Style
+
+- TypeScript for type safety
+- Functional components with hooks
+- Consistent naming conventions
+- Proper error handling
+- Loading states for better UX
+
+## Deployment
+
+The application can be deployed to any static hosting service:
+
+1. Build the application: `npm run build`
+2. Deploy the `build` folder to your hosting service
+3. Configure environment variables for production API URL
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
+
+## License
+
+This project is licensed under the MIT License.
+
+## Support
+
+For support and questions, please open an issue in the repository.
